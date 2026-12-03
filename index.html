@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aviator Style Demo (Virtual Coins Only)</title>
+  <title>Aviator style Coins (Real Coins Only)</title>
   <style>
     :root {
       --bg-dark: #0e0e0e;
@@ -1096,3 +1096,98 @@
   </script>
 </body>
 </html>
+<!-- MODAL: WALLET (DEPOSIT, WITHDRAW, GOOGLE PLAY REDEEM CODE, PASSBOOK) -->
+    <div id="walletModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50 overflow-y-auto">
+        <div class="bg-gray-900 border border-yellow-500/30 p-5 rounded-3xl w-full max-w-sm space-y-3 shadow-2xl my-auto">
+            <div class="flex justify-between items-center border-b border-gray-800 pb-2">
+                <div>
+                    <h3 class="font-black text-yellow-400 text-sm">💰 MX E-SPORTS WALLET</h3>
+                    <p class="text-[10px] text-gray-400">बैलेंस: <span id="modalBalance" class="text-green-400 font-mono font-bold">₹0</span></p>
+                </div>
+                <button onclick="closeModal('walletModal')" class="text-gray-400 font-bold">&times;</button>
+            </div>
+
+            <!-- 4 SUB TABS -->
+            <div class="flex bg-gray-950 p-1 rounded-xl text-[10px] font-bold text-center border border-gray-800 gap-1">
+                <button onclick="toggleWalletView('deposit')" id="btnDep" class="flex-1 py-1.5 rounded-lg bg-yellow-500 text-black flex items-center justify-center gap-1">➕ Add</button>
+                <button onclick="toggleWalletView('withdraw')" id="btnWth" class="flex-1 py-1.5 rounded-lg text-gray-400 flex items-center justify-center gap-1">💸 Withdraw</button>
+                <button onclick="toggleWalletView('playRedeem')" id="btnPlayRedeem" class="flex-1 py-1.5 rounded-lg text-gray-400 flex items-center justify-center gap-1">
+                    <svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24">
+                        <path fill="#00E676" d="M3.61,1.814L13.793,12L3.61,22.186C3.229,21.797,3,21.257,3,20.66V3.34C3,2.743,3.229,2.203,3.61,1.814Z"/>
+                        <path fill="#00B0FF" d="M17.27,8.523L13.793,12L17.27,15.477L21.11,13.285C21.84,12.868,21.84,11.132,21.11,10.715L17.27,8.523Z"/>
+                        <path fill="#FF3D00" d="M17.27,15.477L13.793,12L3.61,22.186C4.01,22.593,4.61,22.69,5.19,22.36L17.27,15.477Z"/>
+                        <path fill="#FFC400" d="M17.27,8.523L5.19,1.64C4.61,1.31,4.01,1.407,3.61,1.814L13.793,12L17.27,8.523Z"/>
+                    </svg>
+                    <span>Play</span>
+                </button>
+                <button onclick="toggleWalletView('passbook')" id="btnPass" class="flex-1 py-1.5 rounded-lg text-gray-400 flex items-center justify-center gap-1">📜 पासबुक</button>
+            </div>
+
+            <!-- TAB 1: DEPOSIT -->
+            <div id="depositSection" class="space-y-3">
+                <div class="bg-gray-950 p-3 rounded-2xl text-center space-y-2 border border-gray-800">
+                    <p class="text-[11px] text-gray-300 font-bold">QR कोड स्कैन करके कॉइन जोड़ें:</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3D7985589166%40fam%26pn%3DMX_ESPORTS%26cu%3DINR" 
+                         alt="UPI QR" class="w-36 h-36 rounded-xl border-2 border-yellow-500/50 p-1 bg-white shadow mx-auto">
+                    <div class="bg-gray-900 p-1.5 rounded-xl border border-gray-800">
+                        <p class="font-mono text-xs text-yellow-400 font-bold select-all">7985589166@fam</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <input id="depositAmount" type="number" placeholder="पेमेंट अमाउंट (₹)" class="w-full p-2 rounded-xl bg-gray-950 border border-gray-800 text-xs text-white">
+                    <input id="depositUtr" type="text" placeholder="12-अंकों का UTR / Ref No." class="w-full p-2 rounded-xl bg-gray-950 border border-gray-800 text-xs text-white">
+                    <button onclick="submitDeposit()" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-2 rounded-xl text-xs shadow transition">पेमेंट सबमिट करें</button>
+                </div>
+            </div>
+
+            <!-- TAB 2: WITHDRAW -->
+            <div id="withdrawSection" class="space-y-3 hidden">
+                <div class="bg-gray-950 p-2.5 rounded-xl border border-gray-800 text-[10px] text-gray-400 space-y-1">
+                    <p class="text-yellow-400 font-bold">⚠️ विड्रॉल नियम:</p>
+                    <p>• आप केवल अपने बैलेंस जितना निकाल सकते हैं।</p>
+                    <p>• 2 घंटे में पैसे आपके UPI में आ जाएँगे।</p>
+                </div>
+                <div class="space-y-2">
+                    <input id="wthAmount" type="number" placeholder="विड्रॉल अमाउंट (₹)" class="w-full p-2 rounded-xl bg-gray-950 border border-gray-800 text-xs text-white">
+                    <input id="wthUpi" type="text" placeholder="अपनी UPI ID (Google Pay / PhonePe)" class="w-full p-2 rounded-xl bg-gray-950 border border-gray-800 text-xs text-white font-mono">
+                    <button onclick="submitWithdraw()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-black py-2 rounded-xl text-xs shadow transition">विड्रॉल रिक्वेस्ट भेजें</button>
+                </div>
+            </div>
+
+            <!-- TAB 3: GOOGLE PLAY REDEEM CODE -->
+            <div id="playRedeemSection" class="space-y-3 hidden">
+                <div class="bg-gray-950 p-3 rounded-2xl border border-emerald-500/30 text-center space-y-1.5">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-gray-900 border border-gray-800 flex items-center justify-center shadow">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24">
+                            <path fill="#00E676" d="M3.61,1.814L13.793,12L3.61,22.186C3.229,21.797,3,21.257,3,20.66V3.34C3,2.743,3.229,2.203,3.61,1.814Z"/>
+                            <path fill="#00B0FF" d="M17.27,8.523L13.793,12L17.27,15.477L21.11,13.285C21.84,12.868,21.84,11.132,21.11,10.715L17.27,8.523Z"/>
+                            <path fill="#FF3D00" d="M17.27,15.477L13.793,12L3.61,22.186C4.01,22.593,4.61,22.69,5.19,22.36L17.27,15.477Z"/>
+                            <path fill="#FFC400" d="M17.27,8.523L5.19,1.64C4.61,1.31,4.01,1.407,3.61,1.814L13.793,12L17.27,8.523Z"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-black text-emerald-400">Google Play Redeem Code</p>
+                    <p class="text-[10px] text-gray-400">अपने वॉलेट बैलेंस से Google Play रिडीम कोड प्राप्त करें</p>
+                </div>
+                <div class="bg-gray-950 p-2.5 rounded-xl border border-gray-800 text-[10px] text-gray-400 space-y-1">
+                    <p class="text-yellow-400 font-bold">⚠️ नियम:</p>
+                    <p>• आपके वॉलेट में जितना बैलेंस है, केवल उतना ही अमाउंट डाल सकते हैं।</p>
+                    <p>• वेरिफाई करने के 2 घंटे में कोड आपके पासबुक सेक्शन में आ जाएगा।</p>
+                </div>
+                <div class="space-y-2">
+                    <input id="playRedeemAmount" type="number" placeholder="Enter your amount (₹)" class="w-full p-2.5 rounded-xl bg-gray-950 border border-gray-800 text-xs text-white focus:outline-none focus:border-emerald-500">
+                    <button id="playRedeemSubmitBtn" onclick="submitPlayRedeem()" class="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:opacity-90 text-white font-black py-2.5 rounded-xl text-xs shadow transition">
+                        Verify & Redeem
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 4: PASSBOOK (TRANSACTION HISTORY) -->
+            <div id="passbookSection" class="space-y-2 hidden">
+                <p class="text-[10px] text-gray-400">सभी लेन-देन (डिपॉजिट, विड्रॉल व रिडीम):</p>
+                <div id="passbookListContainer" class="max-h-60 overflow-y-auto space-y-2 pr-1 text-xs divide-y divide-gray-800/80">
+                    <p class="text-gray-500 text-center py-4 text-xs">कोई लेन-देन नहीं मिला।</p>
+                </div>
+            </div>
+        </div>
+    </div>
